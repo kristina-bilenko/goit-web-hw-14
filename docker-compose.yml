@@ -1,0 +1,27 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: fastapi_postgres_hw14
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5436:5432"
+    volumes:
+      - fastapi_postgres_hw14_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: fastapi_redis_hw14
+    restart: always
+    ports:
+      - "6380:6379"
+    volumes:
+      - fastapi_redis_hw14_data:/data
+
+volumes:
+  fastapi_postgres_hw14_data:
+  fastapi_redis_hw14_data:
